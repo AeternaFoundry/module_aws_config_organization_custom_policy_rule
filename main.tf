@@ -15,5 +15,14 @@ resource "aws_config_organization_custom_policy_rule" "config_organization_custo
   resource_types_scope        = each.value.resource_types_scope
   tag_key_scope               = each.value.tag_key_scope
   tag_value_scope             = each.value.tag_value_scope
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
